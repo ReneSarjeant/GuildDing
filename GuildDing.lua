@@ -11,6 +11,11 @@ local announcements = {
     "Greetings from %s! I just made it to level %d.",
 }
 
+local milestones = {
+    [40] = "Ding! Level 40! Time to saddle up and ride in style!",
+    [60] = "Ding! Level 60! Made it to the top! Thanks for the journey, guildies!",
+}
+
 local lastAnnouncement
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LEVEL_UP")
@@ -20,27 +25,29 @@ frame:SetScript("OnEvent", function(self, event, level)
         return
     end
 
-    local zone = GetZoneText and GetZoneText()
-    local count = #announcements - 2
-    if zone and zone ~= "" then
-        count = #announcements
-    end
-
+    local announcement = milestones[level]
     local choice
-    if lastAnnouncement and lastAnnouncement <= count then
-        choice = math.random(count - 1)
-        if choice >= lastAnnouncement then
-            choice = choice + 1
+    if not announcement then
+        local zone = GetZoneText and GetZoneText()
+        local count = #announcements - 2
+        if zone and zone ~= "" then
+            count = #announcements
         end
-    else
-        choice = math.random(count)
-    end
 
-    local announcement
-    if choice == #announcements then
-        announcement = announcements[choice]:format(zone, level)
-    else
-        announcement = announcements[choice]:format(level, zone)
+        if lastAnnouncement and lastAnnouncement <= count then
+            choice = math.random(count - 1)
+            if choice >= lastAnnouncement then
+                choice = choice + 1
+            end
+        else
+            choice = math.random(count)
+        end
+
+        if choice == #announcements then
+            announcement = announcements[choice]:format(zone, level)
+        else
+            announcement = announcements[choice]:format(level, zone)
+        end
     end
     local message = "[René] " .. announcement
 
@@ -49,5 +56,7 @@ frame:SetScript("OnEvent", function(self, event, level)
     else
         SendChatMessage(message, "GUILD")
     end
-    lastAnnouncement = choice
+    if choice then
+        lastAnnouncement = choice
+    end
 end)
