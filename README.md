@@ -8,6 +8,13 @@ Example:
 [René] Ding! Level 15!
 ```
 
+## Milestone announcements
+
+- Level 40: `[René] Ding! Level 40! Time to saddle up and ride in style!`
+- Level 60: `[René] Ding! Level 60! Made it to the top! Thanks for the journey, guildies!`
+
+All other levels retain randomized greetings.
+
 ## Installation
 
 1. Download the repository ZIP and extract it.
